@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Austin Retail Market - Q1-Q2 2025 Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,100 0,80"/></svg>');
+            background-size: cover;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 25px;
+            flex: 1;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f4f8 100%);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .metric-change {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .positive {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .negative {
+            background: #fdeaea;
+            color: #e74c3c;
+        }
+        
+        .neutral {
+            background: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .quarters-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .quarter-section {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e0e6ff;
+        }
+        
+        .quarter-title {
+            color: #1e3c72;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .quarter-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #f0f0f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .section h2 {
+            color: #1e3c72;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .section h2::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .info-grid {
+            display: grid;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.85rem;
+        }
+        
+        .info-value {
+            font-weight: 700;
+            color: #1e3c72;
+            text-align: right;
+            font-size: 0.85rem;
+        }
+        
+        .highlight {
+            color: #667eea;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85rem;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .trend-up {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+        
+        .trend-down {
+            background: #fdeaea;
+            color: #e74c3c;
+        }
+        
+        .footer {
+            background: #f8f9ff;
+            padding: 15px 25px;
+            text-align: center;
+            color: #666;
+            font-size: 0.8rem;
+            border-top: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        
+        .economic-highlight {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .economic-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .highlights-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .highlights-list li {
+            padding: 4px 0;
+            font-size: 0.8rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .highlights-list li::before {
+            content: '▪';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .key-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quarters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AUSTIN RETAIL MARKET</h1>
+            <p>Q1-Q2 2025 Market Analysis & Performance Summary</p>
+        </div>
+        
+        <div class="content">
+            <div class="key-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">$26.26</div>
+                    <div class="metric-label">Avg Asking Rent (Q2)</div>
+                    <div class="metric-change positive">+0.2% QoQ</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3.0%</div>
+                    <div class="metric-label">Vacancy Rate (Q1)</div>
+                    <div class="metric-change positive">Historic Low</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3.3M</div>
+                    <div class="metric-label">Construction Pipeline</div>
+                    <div class="metric-change positive">+141.6% YoY</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">6.4%</div>
+                    <div class="metric-label">Cap Rate Average</div>
+                    <div class="metric-change neutral">Market Rate</div>
+                </div>
+            </div>
+            
+            <div class="quarters-container">
+                <div class="quarter-section">
+                    <h2 class="quarter-title">Q1 2025 Highlights</h2>
+                    <ul class="highlights-list">
+                        <li>Vacancy rate at historic low of 3.0%</li>
+                        <li>Net absorption down 77% due to tight market</li>
+                        <li>Construction pipeline grew 47.7% YoY</li>
+                        <li>Investment sales volume: $151M</li>
+                        <li>Major completions in Georgetown & Austin</li>
+                    </ul>
+                </div>
+                
+                <div class="quarter-section">
+                    <h2 class="quarter-title">Q2 2025 Highlights</h2>
+                    <ul class="highlights-list">
+                        <li>Net absorption surged 157.3% quarterly</li>
+                        <li>Leasing activity up 10.2% to 685,687 sf</li>
+                        <li>Construction pipeline: 3.3M sf (+141.6% YoY)</li>
+                        <li>Major move-ins: Dillard's, Costco, H-E-B</li>
+                        <li>Strong recovery in market activity</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Q1 2025</th>
+                        <th>Q2 2025</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Avg Asking Rent ($/sf)</strong></td>
+                        <td>$26.22</td>
+                        <td>$26.26</td>
+                        <td><span class="trend-indicator trend-up">+0.2%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Net Absorption (sf)</strong></td>
+                        <td>109,097</td>
+                        <td>280,674</td>
+                        <td><span class="trend-indicator trend-up">+157.3%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Leasing Activity (sf)</strong></td>
+                        <td>622,488</td>
+                        <td>685,687</td>
+                        <td><span class="trend-indicator trend-up">+10.2%</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Construction Pipeline</strong></td>
+                        <td>2.5M sf</td>
+                        <td>3.3M sf</td>
+                        <td><span class="trend-indicator trend-up">+32%</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="sections">
+                <div class="section">
+                    <h2>Market Performance (Q2)</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Net Absorption</span>
+                            <span class="info-value">280,674 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">YTD Absorption</span>
+                            <span class="info-value">389,771 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Leasing Activity</span>
+                            <span class="info-value">685,687 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Quarterly Change</span>
+                            <span class="info-value">+157.3%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Major Transactions</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Dillard's Move-in</span>
+                            <span class="info-value">175,000 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Costco Move-in</span>
+                            <span class="info-value">152,000 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">H-E-B Move-in</span>
+                            <span class="info-value">94,600 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Balloon Museum</span>
+                            <span class="info-value">94,600 sf</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Construction & Development</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Lowe's Georgetown</span>
+                            <span class="info-value">120,000 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Home Depot Manor</span>
+                            <span class="info-value">110,000 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Hooky Entertainment</span>
+                            <span class="info-value">54,400 sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Under Construction</span>
+                            <span class="info-value">3.3M sf</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Rent by Submarket</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">CBD Submarket</span>
+                            <span class="info-value">$36.39/sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Market Average</span>
+                            <span class="info-value">$26.26/sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">North Domain</span>
+                            <span class="info-value">$20.92/sf</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Investment Metrics</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Q2 Sales Volume</span>
+                            <span class="info-value">$73.3M</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Avg Transaction Price</span>
+                            <span class="info-value">$257/sf</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Average Cap Rate</span>
+                            <span class="info-value">6.4%</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Properties Traded</span>
+                            <span class="info-value">155</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Economic Context</h2>
+                    <div class="info-grid">
+                        <div class="info-row">
+                            <span class="info-label">Unemployment Rate</span>
+                            <span class="info-value">3.5%</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Employment Growth</span>
+                            <span class="info-value">2.7%</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Avg Hourly Earnings</span>
+                            <span class="info-value">$36.29</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Population</span>
+                            <span class="info-value">2.58M</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Median Income</span>
+                            <span class="info-value">$102,109</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Austin Retail Market Report | Data compiled from Partners Real Estate Q1 & Q2 2025 Quarterly Market Reports and Matthews Real Estate Investment Services | Report Date: August 2025</p>
+        </div>
+    </div>
+</body>
+</html>
